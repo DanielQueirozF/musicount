@@ -10,13 +10,14 @@ import { MinisterioField } from "./fields/ministerioField"
 {/* HOOKS */}
 import { useMinisterioCount } from "@/hooks/useMinisterioCount"
 import { useIrmandadeCount } from "@/hooks/useIrmandadeCount"
-import { usePersistedForm } from "@/hooks/usePersistedForm"
+import type { ComparecimentoInfo, SetComparecimentoInfo } from "@/lib/types"
 
-{/* CONSTANTS */}
-import { INITIAL_COMPARECIMENTO } from "@/lib/constants"
+interface ComparecimentoFormProps {
+  formData: ComparecimentoInfo
+  setFormData: SetComparecimentoInfo
+}
 
-export default function ComparecimentoForm() {
-  const {formData, setFormData, resetForm} = usePersistedForm("comparecimento", INITIAL_COMPARECIMENTO)
+export default function ComparecimentoForm({ formData, setFormData }: ComparecimentoFormProps) {
   const ministerioCount = useMinisterioCount(formData, setFormData)
   const irmandadeCount = useIrmandadeCount(formData, setFormData)
 

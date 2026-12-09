@@ -13,18 +13,14 @@ import { VisitasField } from "./fields/visitasField"
 
 {/* HOOKS */}
 import { useComplements } from "@/hooks/useComplements"
-import { usePersistedForm } from "@/hooks/usePersistedForm"
+import type { ComplementosInfo, SetComplementosInfo } from "@/lib/types"
 
-{/* CONSTANTS */}
-import { INITIAL_COMPLEMENTOS } from "@/lib/constants"
+interface ComplementosFormProps {
+  formData: ComplementosInfo
+  setFormData: SetComplementosInfo
+}
 
-{/* TYPES */}
-
-
-
-
-export default function ComplementosForm() {
-  const {formData, setFormData, resetForm} = usePersistedForm("complementos", INITIAL_COMPLEMENTOS)
+export default function ComplementosForm({ formData, setFormData }: ComplementosFormProps) {
   const { hinos, coros, visitas, addItem, removeItem } = useComplements(formData, setFormData)
 
   return (

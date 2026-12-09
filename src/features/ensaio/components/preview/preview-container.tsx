@@ -3,7 +3,7 @@
 {/* HOOKS */}
 import { usePDFGenerator } from "@/hooks/usePDFGenerator"
 import { usePDFPreview } from "@/hooks/usePDFPreview"
-import { usePersistedForm } from "@/hooks/usePersistedForm"
+import type { FormDataType } from "@/lib/types"
 
 {/* FIELDS */}
 import { PreviewCard } from "./fields/previewCard"
@@ -16,40 +16,14 @@ import ValidationErrorsAlert from "@/components/alerts/validationErrorsAlert"
 import { PDFOfflineWarning } from "@/components/pwa/PDFOfflineWarning"
 
 {/* CONSTANTS */}
-import { INITIAL_GENERAL, INITIAL_MUSICIANS, INITIAL_COMPARECIMENTO, INITIAL_COMPLEMENTOS } from "@/lib/constants"
-
 interface PreviewFieldProps {
+  formData: FormDataType
   onReset: () => void
 }
 
-export default function PreviewField({ onReset }: PreviewFieldProps) {
-  const { formData: generalData, resetForm: resetGeneral } = usePersistedForm("general", INITIAL_GENERAL)
-  const { formData: musiciansData, resetForm: resetMusicians } = usePersistedForm("musicians", INITIAL_MUSICIANS)
-  const { formData: comparecimentoData, resetForm: resetComparecimento } = usePersistedForm("comparecimento", INITIAL_COMPARECIMENTO)
-  const { formData: complementosData, resetForm: resetComplementos } = usePersistedForm("complementos", INITIAL_COMPLEMENTOS)
-
-  const formData = {
-    ...generalData,
-    ...musiciansData,
-    ...comparecimentoData,
-    ...complementosData,
-  }
-
+export default function PreviewField({ formData, onReset }: PreviewFieldProps) {
   const { pdfUrl, error, validationErrors, generate, close } = usePDFPreview(formData)
   const { getTipoEventoLabel, getInstrumentLabel, getMinisterioLabel } = usePDFGenerator(formData)
-
-  function handleReset() {
-    // limpar todos os formulários persistidos e voltar ao início
-    try {
-      resetGeneral()
-      resetMusicians()
-      resetComparecimento()
-      resetComplementos()
-    } finally {
-      onReset()
-    }
-  }
-
 
   return (
     <div className="space-y-6">
@@ -69,7 +43,7 @@ export default function PreviewField({ onReset }: PreviewFieldProps) {
         getTipoEventoLabel={getTipoEventoLabel}
         getInstrumentLabel={getInstrumentLabel}
         getMinisterioLabel={getMinisterioLabel}
-        onReset={handleReset}
+        onReset={onReset}
       />
 
       {/* PDF Viewer */}
@@ -78,9 +52,9 @@ export default function PreviewField({ onReset }: PreviewFieldProps) {
         <PDFViewer 
           pdfUrl={pdfUrl} 
           onClose={close}
-          eventDate={generalData.eventoData}
-          eventLocation={generalData.localidade}
-          eventType={generalData.tipoEvento}
+          eventDate={formData.eventoData}
+          eventLocation={formData.localidade}
+          eventType={formData.tipoEvento}
         />
       ) : (
         <GeneratePDFButton onClick={generate} />

@@ -1,14 +1,15 @@
 import type { GeneralInfo } from "@/lib/types"
+import type { FormStep } from "@/lib/types"
 
 export function canProceedToNextStep(
-  step: number,
+  step: FormStep,
   formData: GeneralInfo,
 ) {
-  if (step === 0) {
+  if (step === "geral-localidade") {
     return formData.localidade.trim() !== ""
   }
 
-  if (step === 1) {
+  if (step === "geral-detalhes") {
     return (
       formData.tipoEvento.trim() !== "" &&
       formData.eventoData !== "" &&

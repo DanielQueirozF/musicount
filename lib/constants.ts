@@ -1,6 +1,14 @@
 import type { EventType, FormDataType, MusiciansInfo, ComparecimentoInfo, ComplementosInfo, GeneralInfo } from "@/lib/types"
 
-export const STEP_ORDER = ["geral", "musicians", "comparecimento", "complementos", "preview"] as const
+export const STEP_ORDER = [
+  "geral-localidade",
+  "geral-detalhes",
+  "atendimento",
+  "musicians",
+  "comparecimento",
+  "complementos",
+  "preview",
+] as const
 
 
 

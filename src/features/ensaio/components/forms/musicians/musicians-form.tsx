@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Music2 } from "lucide-react"
 
 {/* TYPES */}
-import type { FormDataType, SetFormDataType } from "@/lib/types"
+import type { MusiciansInfo, SetMusiciansInfo } from "@/lib/types"
 
 {/* FIELDS */}
 import { InstrumentsField } from "./fields/InstrumentsField"
@@ -16,15 +16,14 @@ import { OrganistsField } from "./fields/OrganistsField"
 {/* HOOKS */}
 import { useOrganistCount } from "@/hooks/useOrganistCount"
 import { useInstrumentCount } from "@/hooks/useInstrumentCount"
-import { usePersistedForm } from "@/hooks/usePersistedForm"
 
-{/* CONSTANTS */}
-import { INITIAL_MUSICIANS } from "@/lib/constants"
+interface MusiciansFormProps {
+  formData: MusiciansInfo
+  setFormData: SetMusiciansInfo
+}
 
 
-
-export default function MusiciansField() {
-  const {formData, setFormData} = usePersistedForm("musicians", INITIAL_MUSICIANS)
+export default function MusiciansField({ formData, setFormData }: MusiciansFormProps) {
   const instrumentCount = useInstrumentCount(formData, setFormData)
   const organistCount = useOrganistCount(formData, setFormData)
 

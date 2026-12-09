@@ -12,13 +12,9 @@ export function usePersistedForm<T>(key: string, initial: T) {
     setFormDataRaw(updater)
   }, [setFormDataRaw])
 
-  const resetForm = () => {
-    if (typeof window !== "undefined") {
-      window.localStorage.removeItem(key)
-    }
-
+  const resetForm = useCallback(() => {
     setFormData(initial)
-  }
+  }, [initial, setFormData])
 
   return {
     formData,
