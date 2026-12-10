@@ -1,4 +1,6 @@
-import { eventTypes, instruments, ministerioTypes } from "@/lib/constants"
+import { ministerioTypes } from "@/features/ensaio/constants/attendance"
+import { eventTypes } from "@/features/ensaio/constants/event-types"
+import { instruments } from "@/features/ensaio/constants/instruments"
 
 export function getTipoEventoLabel(id: string) {
   return eventTypes.find((eventType) => eventType.id === id)?.label || id

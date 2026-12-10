@@ -3,7 +3,7 @@
 import { AttendanceField } from "./fields/AttendanceField"
 import { EventTypeField } from "./fields/EventTypeField"
 import { LocationField } from "./fields/LocationField"
-import type { FormStep, GeneralInfo, SetGeneralInfo } from "@/lib/types"
+import type { FormStep, GeneralInfo, SetGeneralInfo } from "@/features/ensaio/schemas"
 
 interface GeneralFormProps {
   currentStep: Extract<FormStep, "geral-localidade" | "geral-detalhes" | "atendimento">

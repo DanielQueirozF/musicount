@@ -1,5 +1,5 @@
 import { useCallback } from "react"
-import type { ComparecimentoInfo, SetComparecimentoInfo } from "@/lib/types"
+import type { ComparecimentoInfo, SetComparecimentoInfo } from "@/features/ensaio/schemas"
 
 export function useMinisterioCount(formData: ComparecimentoInfo, setFormData: SetComparecimentoInfo) {
   const updateMinisterio = useCallback(

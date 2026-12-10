@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react"
-import type { ComparecimentoInfo, SetComparecimentoInfo } from "@/lib/types"
+import type { ComparecimentoInfo, SetComparecimentoInfo } from "@/features/ensaio/schemas"
 
 export function useIrmandadeCount(formData: ComparecimentoInfo, setFormData: SetComparecimentoInfo) {
   const setIrmandadeCount = useCallback(

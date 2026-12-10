@@ -10,7 +10,7 @@ import { MinisterioField } from "./fields/ministerioField"
 {/* HOOKS */}
 import { useMinisterioCount } from "@/hooks/useMinisterioCount"
 import { useIrmandadeCount } from "@/hooks/useIrmandadeCount"
-import type { ComparecimentoInfo, SetComparecimentoInfo } from "@/lib/types"
+import type { ComparecimentoInfo, SetComparecimentoInfo } from "@/features/ensaio/schemas"
 
 interface ComparecimentoFormProps {
   formData: ComparecimentoInfo

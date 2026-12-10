@@ -1,8 +1,8 @@
-import type { FormDataType } from "@/lib/types"
-import { instruments } from "@/lib/constants"
+import type { FormDataType, InstrumentCategory } from "@/features/ensaio/schemas"
+import { instruments } from "@/features/ensaio/constants/instruments"
 import { jsPDF } from "jspdf"
 import { sanitizeForPDF, formatDate, chunkArray } from "@/lib/validation"
-import { validatePDFDataAsArray } from "@/lib/schemas"
+import { validatePDFDataAsArray } from "@/features/ensaio/schemas"
 import { poppinsRegular, poppinsBold } from "@/assets/fonts/poppins"
 import { getInstrumentLabel, getMinisterioLabel, getTipoEventoLabel } from "@/lib/labels"
 
@@ -183,13 +183,7 @@ export function usePDFGenerator(formData: FormDataType) {
       const totalInstrumentosPDF = instrumentosCount.reduce((sum, [, count]) => sum + count, 0)
 
       // Agrupar instrumentos por categoria
-      const categorias = ["cordas", "madeiras", "metais", "outros"]
-      const categoryLabels: { [key: string]: string } = {
-        cordas: "Cordas",
-        madeiras: "Madeiras",
-        metais: "Metais",
-        outros: "Outros",
-      }
+      const categorias: InstrumentCategory[] = ["Cordas", "Madeiras", "Metais", "Outros"]
 
       categorias.forEach((categoria) => {
         const instrumentosCategoria = instrumentosCount.filter(([key]) => {
@@ -207,7 +201,7 @@ export function usePDFGenerator(formData: FormDataType) {
           doc.setFontSize(8)
           doc.setFont("Poppins", "bold")
           doc.setTextColor(55, 65, 81)
-          doc.text(`${categoryLabels[categoria]} ${percentualCategoria}%`, margin + 6, leftY)
+          doc.text(`${categoria} ${percentualCategoria}%`, margin + 6, leftY)
           doc.setFont("Poppins", "bold")
           doc.setTextColor(55, 65, 81)
           doc.text(totalCategoria.toString(), margin + colWidth - 4, leftY, { align: "right" })

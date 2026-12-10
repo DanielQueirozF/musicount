@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { FileText, Plus, X } from "lucide-react"
 
 {/* TYPES */}
-import type { FormDataType } from "@/lib/types"
+import type { FormDataType } from "@/features/ensaio/schemas"
 
 {/* FIELDS */}
 import { GeneralInfoSection } from "./generalInfoSection"

@@ -1,6 +1,6 @@
 import { useMemo, useCallback } from "react"
-import type { MusiciansInfo, SetMusiciansInfo } from "@/lib/types"
-import { instruments } from "@/lib/constants"
+import type { MusiciansInfo, SetMusiciansInfo } from "@/features/ensaio/schemas"
+import { instruments } from "@/features/ensaio/constants/instruments"
 
 interface UseInstrumentCountReturn {
   groupedInstruments: Record<string, typeof instruments>

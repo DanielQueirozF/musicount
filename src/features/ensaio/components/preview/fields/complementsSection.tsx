@@ -1,6 +1,6 @@
 "use client"
 
-import type { FormDataType } from "@/lib/types"
+import type { FormDataType } from "@/features/ensaio/schemas"
 
 interface ComplementsSectionProps {
   formData: FormDataType

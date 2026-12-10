@@ -1,6 +1,7 @@
 "use client"
 
-import type { FormDataType } from "@/lib/types"
+import { parseISO } from "date-fns"
+import type { FormDataType } from "@/features/ensaio/schemas"
 
 interface GeneralInfoSectionProps {
   formData: FormDataType
@@ -23,7 +24,7 @@ export function GeneralInfoSection({ formData, getTipoEventoLabel }: GeneralInfo
         <div className="flex justify-between py-2 border-b border-zinc-800">
           <span className="text-zinc-400">Data:</span>
           <span className="text-zinc-100 font-medium">
-            {new Date(formData.eventoData).toLocaleDateString("pt-BR")}
+            {parseISO(formData.eventoData).toLocaleDateString("pt-BR")}
           </span>
         </div>
         <div className="flex justify-between py-2 border-b border-zinc-800">

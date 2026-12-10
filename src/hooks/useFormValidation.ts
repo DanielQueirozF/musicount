@@ -1,6 +1,9 @@
 import { useCallback } from "react"
-import { validatePDFDataAsArray, validatePDFData } from "@/lib/schemas"
-import type { FormDataType } from "@/lib/types"
+import {
+  validatePDFDataAsArray,
+  validatePDFData,
+  type FormDataType,
+} from "@/features/ensaio/schemas"
 import { toast } from "sonner"
 
 /**

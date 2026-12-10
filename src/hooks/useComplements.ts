@@ -1,5 +1,5 @@
 import { useCallback } from "react"
-import type { ComplementosInfo, SetComplementosInfo } from "@/lib/types"
+import type { ComplementosInfo, SetComplementosInfo } from "@/features/ensaio/schemas"
 
 interface UseComplementsReturn {
   hinos: string[]

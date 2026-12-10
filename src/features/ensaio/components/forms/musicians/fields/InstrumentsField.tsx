@@ -2,16 +2,16 @@
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import Image from "next/image"
 
 {/* ICONS */}
 import { Plus, Minus } from "lucide-react"
 
 {/* TYPES */}
-import type { MusiciansInfo } from "@/lib/types"
+import type { MusiciansInfo } from "@/features/ensaio/schemas"
 
 {/* CONSTANTS */}
-import { categoryLabels } from "@/lib/constants"
-import { instruments } from "@/lib/constants"
+import { instruments } from "@/features/ensaio/constants/instruments"
 import { validateNumber } from "@/lib/validation"
 
 
@@ -35,7 +35,7 @@ export function InstrumentsField({
   return (
     <div key={category} className="space-y-3">
       <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">
-        {categoryLabels[category]}
+        {category}
       </h3>
       <div className="space-y-2">
         {categoryInstruments.map((instrument) => {
@@ -47,17 +47,13 @@ export function InstrumentsField({
             >
               {/* Quadrado para imagem do instrumento */}
               <div className="relative w-16 h-16 rounded-md bg-muted shrink-0 overflow-hidden border border-border/50">
-                {/* Espaço reservado para imagem - será preenchido com img ou ícone */}
-                
-                <img
+                <Image
                   src={`/instruments/${instrument.id}.webp`}
-                  width={56}
-                  height={56}
-                  loading="lazy"
-                  decoding="async"
+                  alt=""
+                  fill
+                  sizes="64px"
+                  className="object-contain p-1"
                 />
-
-                
               </div>
 
               {/* Label do instrumento */}

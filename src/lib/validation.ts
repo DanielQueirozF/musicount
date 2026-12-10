@@ -1,3 +1,5 @@
+import { parseISO } from "date-fns"
+
 /**
  * Validação de comprimento de string
  */
@@ -46,8 +48,8 @@ export function validateNumber(value: number | string, min: number = 0, max: num
  */
 export function validateDate(dateString: string): boolean {
   if (!dateString) return false
-  const date = new Date(dateString)
-  return date instanceof Date && !isNaN(date.getTime())
+  const date = parseISO(dateString)
+  return !Number.isNaN(date.getTime())
 }
 
 /**
@@ -55,7 +57,7 @@ export function validateDate(dateString: string): boolean {
  */
 export function formatDate(dateString: string): string {
   try {
-    const date = new Date(dateString)
+    const date = parseISO(dateString)
     if (!validateDate(dateString)) return "Data inválida"
     return date.toLocaleDateString("pt-BR", {
       day: "2-digit",
@@ -76,68 +78,6 @@ export function sanitizeForPDF(text: string): string {
     .replace(/[\x00-\x1F\x7F]/g, "") // Remove caracteres de controle
     .slice(0, MAX_STRING_LENGTH)
     .trim()
-}
-
-/**
- * Valida formulário antes de gerar PDF
- */
-export function validateFormData(formData: any): { valid: boolean; errors: string[] } {
-  const errors: string[] = []
-
-  // Validação de campos obrigatórios
-  if (!formData.localidade?.trim()) {
-    errors.push("Localidade é obrigatória")
-  }
-  if (!formData.tipoEvento) {
-    errors.push("Tipo de evento é obrigatório")
-  }
-  if (!validateDate(formData.eventoData)) {
-    errors.push("Data do evento é inválida")
-  }
-  if (!formData.eventoHorario) {
-    errors.push("Horário do evento é obrigatório")
-  }
-
-  // Validação de comprimento
-  if (formData.localidade?.length > MAX_LOCALIDADE_LENGTH) {
-    errors.push(`Localidade não pode exceder ${MAX_LOCALIDADE_LENGTH} caracteres`)
-  }
-  if (formData.atendimentoPresidencia?.length > MAX_NAME_LENGTH) {
-    errors.push(`Presidência não pode exceder ${MAX_NAME_LENGTH} caracteres`)
-  }
-  if (Array.isArray(formData.atendimentoRegencia)) {
-    if (formData.atendimentoRegencia.some((s: string) => (s || "").length > MAX_NAME_LENGTH)) {
-      errors.push(`Regência não pode conter nomes com mais de ${MAX_NAME_LENGTH} caracteres`)
-    }
-  } else if (typeof formData.atendimentoRegencia === "string" && formData.atendimentoRegencia.length > MAX_NAME_LENGTH) {
-    errors.push(`Regência não pode exceder ${MAX_NAME_LENGTH} caracteres`)
-  }
-
-  // Validação de números
-  const totalMusicos =
-    (Object.values(formData.instrumentos || {}) as number[]).reduce((a: number, b: number) => a + (b || 0), 0) +
-    (formData.organistas || 0)
-  if (totalMusicos > 999) {
-    errors.push("Total de músicos não pode exceder 999")
-  }
-
-  const totalMinisterio = (Object.values(formData.ministerio || {}) as number[]).reduce(
-    (a: number, b: number) => a + (b || 0),
-    0,
-  )
-  if (totalMinisterio > 999) {
-    errors.push("Total de ministério não pode exceder 999")
-  }
-
-  const totalIrmandade = (formData.irmandade?.irmas || 0) + (formData.irmandade?.irmaos || 0)
-  if (totalIrmandade > 999) {
-    errors.push("Total de irmandade não pode exceder 999")
-  }
-
-  return {
-    valid: errors.length === 0,
-    errors,
-  }
 }
 
 /**

@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react"
-import type { FormDataType } from "@/lib/types"
+import type { FormDataType } from "@/features/ensaio/schemas"
 import { useFormValidation } from "./useFormValidation"
 
 interface PDFGeneratorModule {

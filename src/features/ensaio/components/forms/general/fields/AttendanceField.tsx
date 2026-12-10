@@ -29,7 +29,7 @@ import { useAttendance } from "@/hooks/useAttendance";
 {
   /* TYPES */
 }
-import type { SetGeneralInfo } from "@/lib/types";
+import type { SetGeneralInfo } from "@/features/ensaio/schemas";
 
 interface AttendanceFieldProps {
   atendimentoPresidencia: string;

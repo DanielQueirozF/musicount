@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Music2 } from "lucide-react"
 
 {/* TYPES */}
-import type { MusiciansInfo, SetMusiciansInfo } from "@/lib/types"
+import type { MusiciansInfo, SetMusiciansInfo } from "@/features/ensaio/schemas"
 
 {/* FIELDS */}
 import { InstrumentsField } from "./fields/InstrumentsField"

@@ -21,10 +21,10 @@ import { useEventData } from "@/hooks/useEventData"
 import { Calendar as CalendarIcon } from "lucide-react"
 
 {/* CONSTANTS */}
-import { eventTypes } from "@/lib/constants"
+import { eventTypes } from "@/features/ensaio/constants/event-types"
 
 {/* TYPES */}
-import type { SetGeneralInfo } from "@/lib/types"
+import type { SetGeneralInfo } from "@/features/ensaio/schemas"
 
 interface EventTypeFieldProps {
   eventoData: string

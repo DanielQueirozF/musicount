@@ -1,5 +1,5 @@
 import { useCallback } from "react"
-import type { GeneralInfo } from "@/lib/types"
+import type { GeneralInfo } from "@/features/ensaio/schemas"
 import { validateString, MAX_NAME_LENGTH, MAX_LOCALIDADE_LENGTH } from "@/lib/validation"
 
 

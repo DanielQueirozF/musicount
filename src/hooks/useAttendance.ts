@@ -1,5 +1,5 @@
 import { useCallback } from "react"
-import type { SetGeneralInfo } from "@/lib/types"
+import type { SetGeneralInfo } from "@/features/ensaio/schemas"
 
 interface UseAttendanceReturn {
   items: string[]

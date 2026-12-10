@@ -1,5 +1,5 @@
 import { useCallback } from "react"
-import type { MusiciansInfo, SetMusiciansInfo } from "@/lib/types"
+import type { MusiciansInfo, SetMusiciansInfo } from "@/features/ensaio/schemas"
 
 interface UseOrganistCountReturn {
   organistas: number

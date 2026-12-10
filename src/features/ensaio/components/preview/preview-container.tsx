@@ -3,7 +3,7 @@
 {/* HOOKS */}
 import { usePDFGenerator } from "@/hooks/usePDFGenerator"
 import { usePDFPreview } from "@/hooks/usePDFPreview"
-import type { FormDataType } from "@/lib/types"
+import type { FormDataType } from "@/features/ensaio/schemas"
 
 {/* FIELDS */}
 import { PreviewCard } from "./fields/previewCard"

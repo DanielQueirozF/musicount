@@ -1,5 +1,5 @@
 import { useMemo } from "react"
-import type { FormDataType } from "@/lib/types"
+import type { FormDataType } from "@/features/ensaio/schemas"
 
 export function useTotalsCount(formData: FormDataType) {
 

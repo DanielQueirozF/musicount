@@ -1,5 +1,4 @@
-import type { GeneralInfo } from "@/lib/types"
-import type { FormStep } from "@/lib/types"
+import type { FormStep, GeneralInfo } from "@/features/ensaio/schemas"
 
 export function canProceedToNextStep(
   step: FormStep,

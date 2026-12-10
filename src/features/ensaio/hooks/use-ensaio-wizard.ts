@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react"
 
-import { STEP_ORDER } from "@/lib/constants"
-import type { FormStep } from "@/lib/types"
+import { STEP_ORDER } from "@/features/ensaio/constants/ensaio-steps"
+import type { FormStep } from "@/features/ensaio/schemas"
 
 export function useEnsaioWizard(initialStep: FormStep = "geral-localidade") {
   const [currentStep, setCurrentStep] = useState<FormStep>(initialStep)

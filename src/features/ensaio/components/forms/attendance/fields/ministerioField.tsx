@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Plus, Minus, Users } from "lucide-react"
 
 {/* CONSTANTS */}
-import { ministerioTypes } from "@/lib/constants"
+import { ministerioTypes } from "@/features/ensaio/constants/attendance"
 
 {/* HOOKS */}
 import { useState, useCallback } from "react"

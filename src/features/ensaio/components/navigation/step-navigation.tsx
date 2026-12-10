@@ -1,8 +1,8 @@
 
 import { Button } from "@/components/ui/button"
 import { ArrowBigLeftDash } from "lucide-react"
-import { STEP_ORDER } from "@/lib/constants"
-import type { FormStep } from "@/lib/types"
+import { STEP_ORDER } from "@/features/ensaio/constants/ensaio-steps"
+import type { FormStep } from "@/features/ensaio/schemas"
 
 interface StepNavigationProps {
   currentStep: FormStep

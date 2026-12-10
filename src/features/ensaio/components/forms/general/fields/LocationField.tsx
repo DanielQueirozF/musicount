@@ -15,7 +15,7 @@ import { MAX_LOCALIDADE_LENGTH } from "@/lib/validation"
 import { useFormFields } from "@/hooks/useFormFields"
 
 {/* TYPES */}
-import type { SetGeneralInfo } from "@/lib/types"
+import type { SetGeneralInfo } from "@/features/ensaio/schemas"
 
 
 

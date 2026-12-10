@@ -11,7 +11,7 @@ import { Plus, Minus, Users } from "lucide-react"
 import { useCallback} from "react"
 import { validateNumber } from "@/lib/validation"
 {/* TYPES */}
-import type { ComparecimentoInfo } from "@/lib/types"
+import type { ComparecimentoInfo } from "@/features/ensaio/schemas"
 
 
 

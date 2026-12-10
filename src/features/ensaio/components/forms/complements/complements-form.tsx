@@ -13,7 +13,7 @@ import { VisitasField } from "./fields/visitasField"
 
 {/* HOOKS */}
 import { useComplements } from "@/hooks/useComplements"
-import type { ComplementosInfo, SetComplementosInfo } from "@/lib/types"
+import type { ComplementosInfo, SetComplementosInfo } from "@/features/ensaio/schemas"
 
 interface ComplementosFormProps {
   formData: ComplementosInfo

@@ -8,7 +8,7 @@ import {
   INITIAL_COMPLEMENTOS,
   INITIAL_GENERAL,
   INITIAL_MUSICIANS,
-} from "@/lib/constants"
+} from "@/features/ensaio/constants/initial-form-data"
 
 export function useEnsaioForm() {
   const general = usePersistedForm("general", INITIAL_GENERAL)
@@ -21,12 +21,7 @@ export function useEnsaioForm() {
     musicians.resetForm()
     attendance.resetForm()
     complements.resetForm()
-  }, [
-    general.resetForm,
-    musicians.resetForm,
-    attendance.resetForm,
-    complements.resetForm,
-  ])
+  }, [general, musicians, attendance, complements])
 
   return {
     general,
