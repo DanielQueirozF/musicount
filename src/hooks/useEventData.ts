@@ -1,5 +1,9 @@
 import { useCallback } from "react"
-import type { SetGeneralInfo } from "@/features/ensaio/schemas"
+import {
+  eventTimeIdSchema,
+  eventTypeIdSchema,
+  type SetGeneralInfo,
+} from "@/features/ensaio/schemas"
 import { useFormFields } from "./useFormFields"
 
 export function useEventData(
@@ -23,11 +27,11 @@ export function useEventData(
   }, [setFieldValue])
 
   const setEventTime = useCallback((value: string) => {
-    setFieldValue("eventoHorario", value)
+    setFieldValue("eventoHorario", eventTimeIdSchema.parse(value))
   }, [setFieldValue])
 
   const setEventType = useCallback((value: string) => {
-    setFieldValue("tipoEvento", value)
+    setFieldValue("tipoEvento", eventTypeIdSchema.parse(value))
   }, [setFieldValue])
 
   return {

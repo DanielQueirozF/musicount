@@ -2,19 +2,41 @@
 
 import { useCallback } from "react"
 
-import { usePersistedForm } from "@/hooks/usePersistedForm"
+import { useEnsaioPersistence } from "@/features/ensaio/hooks/use-ensaio-persistence"
 import {
   INITIAL_COMPARECIMENTO,
   INITIAL_COMPLEMENTOS,
   INITIAL_GENERAL,
   INITIAL_MUSICIANS,
 } from "@/features/ensaio/constants/initial-form-data"
+import {
+  comparecimentoSchema,
+  complementosInfoSchema,
+  generalInfoSchema,
+  musiciansSchema,
+} from "@/features/ensaio/schemas"
 
 export function useEnsaioForm() {
-  const general = usePersistedForm("general", INITIAL_GENERAL)
-  const musicians = usePersistedForm("musicians", INITIAL_MUSICIANS)
-  const attendance = usePersistedForm("comparecimento", INITIAL_COMPARECIMENTO)
-  const complements = usePersistedForm("complementos", INITIAL_COMPLEMENTOS)
+  const general = useEnsaioPersistence("general", INITIAL_GENERAL, generalInfoSchema)
+  const musicians = useEnsaioPersistence("musicians", INITIAL_MUSICIANS, musiciansSchema)
+  const attendance = useEnsaioPersistence(
+    "comparecimento",
+    INITIAL_COMPARECIMENTO,
+    comparecimentoSchema,
+  )
+  const complements = useEnsaioPersistence(
+    "complementos",
+    INITIAL_COMPLEMENTOS,
+    complementosInfoSchema,
+  )
+
+  const persistenceErrors = [
+    general.persistenceError,
+    musicians.persistenceError,
+    attendance.persistenceError,
+    complements.persistenceError,
+  ].filter((error): error is string => error !== null)
+  const persistenceError = Array.from(new Set(persistenceErrors)).join(" ")
 
   const resetForm = useCallback(() => {
     general.resetForm()
@@ -35,5 +57,6 @@ export function useEnsaioForm() {
       ...complements.formData,
     },
     resetForm,
+    persistenceError: persistenceError || null,
   }
 }

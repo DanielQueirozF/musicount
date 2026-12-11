@@ -2,12 +2,6 @@ import { useState, useCallback } from "react"
 import type { FormDataType } from "@/features/ensaio/schemas"
 import { useFormValidation } from "./useFormValidation"
 
-interface PDFGeneratorModule {
-  usePDFGenerator: (formData: FormDataType) => {
-    generatePDFWithBlob: () => Promise<Blob | null>
-  }
-}
-
 export function usePDFPreview(formData: FormDataType) {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -26,9 +20,10 @@ export function usePDFPreview(formData: FormDataType) {
       return
     }
 
-    const pdfGeneratorModule = (await import("./usePDFGenerator")) as PDFGeneratorModule
-    const { generatePDFWithBlob } = pdfGeneratorModule.usePDFGenerator(formData)
-    const pdfBlob = await generatePDFWithBlob()
+    const { generateEnsaioPdf } = await import(
+      "@/features/ensaio/services/ensaio-pdf.service"
+    )
+    const pdfBlob = await generateEnsaioPdf(formData)
 
     if (!pdfBlob) {
       setError("Erro ao gerar PDF. Verifique os dados e tente novamente.")

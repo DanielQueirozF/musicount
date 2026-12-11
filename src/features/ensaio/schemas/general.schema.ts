@@ -1,21 +1,21 @@
 import { z } from "zod"
+import { eventTypes } from "@/features/ensaio/constants/event-types"
+import { eventTimes } from "@/features/ensaio/constants/event-times"
 
-export const eventTypeIdSchema = z.enum([
-  "ensaio-local",
-  "ensaio-regional",
-  "pratica-gem",
-])
+const eventTypeIds = eventTypes.map(({ id }) => id) as [
+  (typeof eventTypes)[number]["id"],
+  ...(typeof eventTypes)[number]["id"][],
+]
 
-export const eventTypeSchema = z.object({
-  id: eventTypeIdSchema,
-  label: z.string(),
-})
+export const eventTypeIdSchema = z.enum(eventTypeIds)
+
+export const eventTimeIdSchema = z.enum(eventTimes)
 
 export const generalInfoSchema = z.object({
   localidade: z.string(),
   eventoData: z.string(),
-  eventoHorario: z.string(),
-  tipoEvento: z.string(),
+  eventoHorario: eventTimeIdSchema,
+  tipoEvento: eventTypeIdSchema,
   atendimentoPresidencia: z.string().optional().default(""),
   atendimentoRegencia: z.array(z.string()).optional().default([]),
 })
@@ -30,9 +30,7 @@ export const generalSchema = generalInfoSchema.extend({
     .string()
     .min(1, "Informe a data do evento")
     .refine((date) => !Number.isNaN(new Date(date).getTime()), "Data do evento é inválida"),
-  eventoHorario: z
-    .string()
-    .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Informe um horário válido"),
+  eventoHorario: eventTimeIdSchema,
   tipoEvento: eventTypeIdSchema,
   atendimentoPresidencia: z.string().max(100).optional().default(""),
   atendimentoRegencia: z
@@ -43,4 +41,3 @@ export const generalSchema = generalInfoSchema.extend({
 
 export type GeneralInfo = z.infer<typeof generalInfoSchema>
 export type GeneralFormData = z.infer<typeof generalSchema>
-export type EventType = z.infer<typeof eventTypeSchema>[]

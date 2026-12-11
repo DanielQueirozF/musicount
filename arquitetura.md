@@ -84,8 +84,6 @@ musicount/
 │   │       │   ├── use-ensaio-wizard.ts
 │   │       │   └── use-ensaio-persistence.ts
 │   │       │
-│   │       ├── context/
-│   │       │   └── ensaio-context.tsx
 │   │       │
 │   │       ├── services/
 │   │       │   ├── ensaio-storage.service.ts
@@ -93,9 +91,6 @@ musicount/
 │   │       │
 │   │       ├── schemas/
 │   │       │   └── ensaio.schema.ts
-│   │       │
-│   │       ├── types/
-│   │       │   └── ensaio.types.ts
 │   │       │
 │   │       ├── constants/
 │   │       │   ├── ensaio-steps.ts
@@ -118,12 +113,6 @@ musicount/
 │   │   ├── utils.ts
 │   │   └── pdf/
 │   │       └── pdf-config.ts
-│   │
-│   ├── providers/
-│   │   └── theme-provider.tsx
-│   │
-│   ├── types/
-│   │   └── global.types.ts
 │   │
 │   └── config/
 │       └── app.config.ts
@@ -271,10 +260,6 @@ Não é necessário usar UPPER_SNAKE_CASE em toda variável declarada com `const
 
 A migração deve ser feita em etapas pequenas, mantendo a aplicação funcionando após cada mudança.
 
-- [ ] Centralizar tipos, constantes e schemas do ensaio.
-- [ ] Separar a lógica de navegação em `useEnsaioWizard`.
-- [ ] Revisar a persistência do localStorage e o controle de hidratação.
-- [ ] Isolar a geração de PDF em `ensaio-pdf.service.ts`.
 - [ ] Revisar os componentes compartilhados e remover duplicações.
 - [ ] Testar o fluxo completo, incluindo recarregamento, modo offline e geração de PDF.
 - [ ] Atualizar o README com instalação, comandos e visão geral da arquitetura.
