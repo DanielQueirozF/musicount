@@ -2,9 +2,12 @@ import type { ZodType } from "zod";
 import {
   STORAGE_KEYS,
   STORAGE_STATUS,
+  type StorageStatus
 } from "@/features/ensaio/constants/storage";
 
-function clearStoredValue(storageKey: string): { code: string; data: null; message: string | null} | null {
+
+
+function clearStoredValue(storageKey: string): { code: StorageStatus; data: null; message: string | null} {
   try {
     window.localStorage.removeItem(storageKey);
     return {
@@ -31,9 +34,14 @@ export const ensaioStorageService = {
     initialValue: T,
     schema: ZodType<T>,
     storageKey: string = STORAGE_KEYS.GENERAL,
-  ): { code: string; data: T; message: string | null; canSave: boolean | false } {
+  ): { code: StorageStatus; data: T; message: string | null; canSave: boolean | false } {
     if (typeof window === "undefined") {
-      return { code: STORAGE_STATUS.NOT_FOUND, data: initialValue, message: null, canSave: false };
+      return { 
+        code: STORAGE_STATUS.UNAVAILABLE,
+        data: initialValue,
+        message: null,
+        canSave: false 
+      };
     }
 
     let storedValue: string | null;
@@ -70,12 +78,14 @@ export const ensaioStorageService = {
         `Erro ao interpretar dados salvos para chave '${storageKey}':`,
         error,
       );
-      const clearError = clearStoredValue(storageKey);
+      const clearResult = clearStoredValue(storageKey);
       return {
         code: STORAGE_STATUS.INVALID_DATA,
         data: initialValue,
-        message: `Os dados salvos do ensaio estavam inválidos e foram descartados; o formulário foi reiniciado.${clearError ?? ""}`,
-        canSave: false,
+        message: clearResult.code === STORAGE_STATUS.SUCCESS
+            ? "Os dados salvos estavam inválidos e foram descartados. O formulário foi reiniciado."
+            : "Os dados salvos estavam inválidos, mas não foi possível removê-los.",
+        canSave: clearResult.code === STORAGE_STATUS.SUCCESS,
       };
     }
 
@@ -85,23 +95,36 @@ export const ensaioStorageService = {
         `Dados salvos incompatíveis para chave '${storageKey}':`,
         result.error,
       );
-      const clearError = clearStoredValue(storageKey);
+      const clearResult = clearStoredValue(storageKey);
       return {
         code: STORAGE_STATUS.INVALID_DATA,
         data: initialValue,
-        message: `Os dados salvos do ensaio estavam incompatíveis e foram descartados; o formulário foi reiniciado.${clearError ?? ""}`,
-        canSave: false,
+        message: clearResult.code === STORAGE_STATUS.SUCCESS
+            ? "Os dados salvos estavam inválidos e foram descartados. O formulário foi reiniciado."
+            : "Os dados salvos estavam inválidos, mas não foi possível removê-los.",
+        canSave: clearResult.code === STORAGE_STATUS.SUCCESS,
       };
     }
 
-    return { code: STORAGE_STATUS.SUCCESS, data: result.data, message: null, canSave: true };
+    return { 
+      code: STORAGE_STATUS.SUCCESS, 
+      data: result.data, 
+      message: null, 
+      canSave: true 
+    };
   },
 
   save<T>(
     value: T,
     storageKey: string = STORAGE_KEYS.GENERAL
-  ): { code: string; data: null; message: string | null; canSave?: boolean | false } | null {
-    if (typeof window === "undefined") return null;
+  ): { code: StorageStatus; data: null; message: string | null; canSave?: boolean | false } {
+    if (typeof window === "undefined"){
+      return { 
+        code: STORAGE_STATUS.UNAVAILABLE,
+        data: null,
+        message: null,
+      };
+    }
 
     try {
       window.localStorage.setItem(storageKey, JSON.stringify(value));
@@ -125,8 +148,14 @@ export const ensaioStorageService = {
     }
   },
 
-  clear(storageKey: string = STORAGE_KEYS.GENERAL): { code: string; data: null; message: string | null } | null {
-    if (typeof window === "undefined") return null;
+  clear(storageKey: string = STORAGE_KEYS.GENERAL) {
+    if (typeof window === "undefined") {
+      return { 
+        code: STORAGE_STATUS.UNAVAILABLE,
+        data: null,
+        message: null,
+      };
+    }
 
     return clearStoredValue(storageKey);
     

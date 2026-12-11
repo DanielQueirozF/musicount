@@ -18,3 +18,6 @@ export const STORAGE_STATUS = {
 
   UNAVAILABLE: "UNAVAILABLE",
 } as const;
+
+export type StorageStatus =
+  (typeof STORAGE_STATUS)[keyof typeof STORAGE_STATUS];

@@ -23,11 +23,20 @@ export function EnsaioWizard() {
     ensaioForm.resetForm();
     goToInitialStep();
   };
+  
 
   const canContinue =
     currentStep === "geral-localidade" || currentStep === "geral-detalhes"
       ? canProceedToNextStep(currentStep, ensaioForm.general.formData)
       : true;
+
+  if (!ensaioForm.isReady) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <p>Carregando dados do ensaio...</p>
+      </div>
+    );
+  }
 
   return (
     <main className="min-h-screen bg-background">

@@ -38,12 +38,23 @@ export function useEnsaioForm() {
   ].filter((error): error is string => error !== null)
   const persistenceError = Array.from(new Set(persistenceErrors)).join(" ")
 
+  const isReady =
+    general.isReady &&
+    musicians.isReady &&
+    attendance.isReady &&
+    complements.isReady;
+
   const resetForm = useCallback(() => {
-    general.resetForm()
-    musicians.resetForm()
-    attendance.resetForm()
-    complements.resetForm()
-  }, [general, musicians, attendance, complements])
+    general.resetForm();
+    musicians.resetForm();
+    attendance.resetForm();
+    complements.resetForm();
+  }, [
+    general.resetForm,
+    musicians.resetForm,
+    attendance.resetForm,
+    complements.resetForm,
+  ]);
 
   return {
     general,
@@ -57,6 +68,7 @@ export function useEnsaioForm() {
       ...complements.formData,
     },
     resetForm,
+    isReady,
     persistenceError: persistenceError || null,
   }
 }
