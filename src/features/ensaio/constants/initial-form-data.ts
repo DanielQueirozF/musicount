@@ -9,7 +9,7 @@ export const INITIAL_GENERAL: GeneralInfo = {
   localidade: "",
   eventoData: "",
   eventoHorario: "",
-  tipoEvento: "",
+  tipoEvento: "ensaio-local",
   atendimentoPresidencia: "",
   atendimentoRegencia: [],
 }
