@@ -14,8 +14,8 @@ import { InstrumentsField } from "./fields/InstrumentsField"
 import { OrganistsField } from "./fields/OrganistsField"
 
 {/* HOOKS */}
-import { useOrganistCount } from "@/hooks/useOrganistCount"
-import { useInstrumentCount } from "@/hooks/useInstrumentCount"
+import { useOrganistCount } from "@/features/ensaio/hooks/use-organist-count"
+import { useInstrumentCount } from "@/features/ensaio/hooks/use-instrument-count"
 
 interface MusiciansFormProps {
   formData: MusiciansInfo

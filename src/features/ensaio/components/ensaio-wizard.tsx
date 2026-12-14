@@ -12,7 +12,7 @@ import PreviousNextButton from "./navigation/step-navigation";
 import { useEnsaioWizard } from "../hooks/use-ensaio-wizard";
 import { useEnsaioForm } from "../hooks/use-ensaio-form";
 import { canProceedToNextStep } from "@/lib/formGuards";
-import ErrorAlert from "@/components/alerts/errorAlert";
+import { FeedbackAlert } from "@/components/feedback/feedback-alert";
 
 export function EnsaioWizard() {
   const { currentStep, goToNextStep, goToPreviousStep, goToInitialStep } =
@@ -58,9 +58,7 @@ export function EnsaioWizard() {
         </header>
 
         {ensaioForm.persistenceError && (
-          <div className="mb-4">
-            <ErrorAlert message={ensaioForm.persistenceError} />
-          </div>
+          <FeedbackAlert message={ensaioForm.persistenceError} />
         )}
 
         {currentStep === "geral-localidade" && (

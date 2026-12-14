@@ -1,8 +1,8 @@
 "use client"
 
 {/* HOOKS */}
-import { usePDFGenerator } from "@/hooks/usePDFGenerator"
-import { usePDFPreview } from "@/hooks/usePDFPreview"
+import { usePDFGenerator } from "@/features/ensaio/hooks/use-pdf-generator"
+import { usePDFPreview } from "@/features/ensaio/hooks/use-pdf-preview"
 import type { FormDataType } from "@/features/ensaio/schemas"
 
 {/* FIELDS */}
@@ -11,8 +11,7 @@ import { PDFViewer } from "./fields/pdfViewer"
 import { GeneratePDFButton } from "./fields/generatePDFButton"
 
 {/* ALERTS */}
-import ErrorAlert from "@/components/alerts/errorAlert"
-import ValidationErrorsAlert from "@/components/alerts/validationErrorsAlert"
+import { FeedbackAlert } from "@/components/feedback/feedback-alert"
 import { PDFOfflineWarning } from "@/components/pwa/PDFOfflineWarning"
 
 {/* CONSTANTS */}
@@ -32,9 +31,14 @@ export default function PreviewField({ formData, onReset }: PreviewFieldProps) {
       <PDFOfflineWarning />
       
       {/* Error Alert */}
-      {error && <ErrorAlert message={error} />}
+      {error && <FeedbackAlert message={error} />}
       {validationErrors.length > 0 && (
-        <ValidationErrorsAlert errors={validationErrors} />
+        <FeedbackAlert
+          tone="warning"
+          title="Erros de Validação"
+          message="Corrija os itens abaixo:"
+          items={validationErrors}
+        />
       )}
 
       {/* Preview Card */}

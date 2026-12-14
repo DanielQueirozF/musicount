@@ -12,7 +12,7 @@ import { MapPin, Plus } from "lucide-react"
 import { MAX_LOCALIDADE_LENGTH } from "@/lib/validation"
 
 {/* HOOKS */}
-import { useFormFields } from "@/hooks/useFormFields"
+import { useFormFields } from "@/features/ensaio/hooks/use-form-fields"
 
 {/* TYPES */}
 import type { SetGeneralInfo } from "@/features/ensaio/schemas"

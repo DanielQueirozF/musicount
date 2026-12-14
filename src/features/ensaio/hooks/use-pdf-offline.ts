@@ -1,6 +1,6 @@
 "use client"
 
-import { useOnlineStatus } from "./useOnlineStatus"
+import { useOnlineStatus } from "@/hooks/useOnlineStatus"
 import { useCallback, useState } from "react"
 
 /**

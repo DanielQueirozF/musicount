@@ -12,7 +12,7 @@ import { CoroField } from "./fields/coroField"
 import { VisitasField } from "./fields/visitasField"
 
 {/* HOOKS */}
-import { useComplements } from "@/hooks/useComplements"
+import { useComplements } from "@/features/ensaio/hooks/use-complements"
 import type { ComplementosInfo, SetComplementosInfo } from "@/features/ensaio/schemas"
 
 interface ComplementosFormProps {

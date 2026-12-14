@@ -1,18 +1,15 @@
 {/* UI COMPONENTS */}
 import { Label } from "@/components/ui/label"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { QuantityControl } from "@/components/ui/quantity-control"
 import Image from "next/image"
 
 {/* ICONS */}
-import { Plus, Minus } from "lucide-react"
 
 {/* TYPES */}
 import type { MusiciansInfo } from "@/features/ensaio/schemas"
 
 {/* CONSTANTS */}
 import { instruments } from "@/features/ensaio/constants/instruments"
-import { validateNumber } from "@/lib/validation"
 
 
 interface InstrumentsFieldProps {
@@ -61,42 +58,13 @@ export function InstrumentsField({
                 {instrument.label}
               </Label>
 
-              {/* Controles de quantidade */}
-              <div className="flex items-center gap-2 shrink-0">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  className="h-8 w-8 rounded-full bg-transparent"
-                  onClick={() => decrement(instrument.id)}
-                  disabled={count === 0}
-                >
-                  <Minus className="h-4 w-4" />
-                </Button>
-
-                {/* Input para digitar o valor */}
-                <Input
-                  type="number"
-                  min="0"
-                  max="999"
-                  value={count}
-                  onChange={(e) =>
-                    updateInstrument(instrument.id, validateNumber(Number.parseInt(e.target.value) || 0, 0, 999))
-                  }
-                  className="w-14 h-8 text-center font-semibold text-sm p-0 border-border "
-                />
-
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  className="h-8 w-8 rounded-full bg-transparent"
-                  onClick={() => increment(instrument.id)}
-                  disabled={count === 999}
-                >
-                  <Plus className="h-4 w-4" />
-                </Button>
-              </div>
+              <QuantityControl
+                value={count}
+                onChange={(value) => updateInstrument(instrument.id, value)}
+                onIncrement={() => increment(instrument.id)}
+                onDecrement={() => decrement(instrument.id)}
+                max={999}
+              />
             </div>
           )
         })}

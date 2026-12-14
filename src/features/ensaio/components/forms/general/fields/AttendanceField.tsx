@@ -23,8 +23,8 @@ import { MAX_NAME_LENGTH } from "@/lib/validation";
 {
   /* HOOKS */
 }
-import { useFormFields } from "@/hooks/useFormFields";
-import { useAttendance } from "@/hooks/useAttendance";
+import { useFormFields } from "@/features/ensaio/hooks/use-form-fields";
+import { useAttendance } from "@/features/ensaio/hooks/use-attendance";
 
 {
   /* TYPES */

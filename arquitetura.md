@@ -260,8 +260,6 @@ Não é necessário usar UPPER_SNAKE_CASE em toda variável declarada com `const
 
 A migração deve ser feita em etapas pequenas, mantendo a aplicação funcionando após cada mudança.
 
-- [ ] Revisar os componentes compartilhados e remover duplicações.
-- [ ] Testar o fluxo completo, incluindo recarregamento, modo offline e geração de PDF.
 - [ ] Atualizar o README com instalação, comandos e visão geral da arquitetura.
 
 ## 11. Resultado esperado

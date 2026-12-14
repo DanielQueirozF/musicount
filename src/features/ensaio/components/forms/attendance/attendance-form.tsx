@@ -8,8 +8,8 @@ import { IrmandadeField } from "./fields/irmandadeField"
 import { MinisterioField } from "./fields/ministerioField"
 
 {/* HOOKS */}
-import { useMinisterioCount } from "@/hooks/useMinisterioCount"
-import { useIrmandadeCount } from "@/hooks/useIrmandadeCount"
+import { useMinisterioCount } from "@/features/ensaio/hooks/use-ministerio-count"
+import { useIrmandadeCount } from "@/features/ensaio/hooks/use-irmandade-count"
 import type { ComparecimentoInfo, SetComparecimentoInfo } from "@/features/ensaio/schemas"
 
 interface ComparecimentoFormProps {

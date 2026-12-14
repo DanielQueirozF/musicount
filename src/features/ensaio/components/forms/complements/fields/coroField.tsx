@@ -2,10 +2,10 @@
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
+import { ItemBadgeList } from "@/components/ui/item-badge-list"
 
 {/* ICONS */}
-import { Music2, Plus, X } from "lucide-react"
+import { Music2, Plus } from "lucide-react"
 
 {/* HOOKS */}
 import { useState, useCallback } from "react"
@@ -72,24 +72,7 @@ export function CoroField({ onAdd, onRemove, items }: CoroFieldProps) {
           <Plus className="h-5 w-5" />
         </Button>
       </div>
-      {items.length > 0 && (
-        <div className="flex flex-wrap gap-2 p-3 rounded-lg bg-background/50 border border-border/50">
-          {items.map((coro, index) => (
-            <Badge key={index} variant="secondary" className="pl-3 pr-1 py-1.5 text-sm gap-1">
-              {coro}
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className="h-4 w-4 p-0 hover:bg-destructive/20"
-                onClick={() => onRemove(index)}
-              >
-                <X className="h-3 w-3" />
-              </Button>
-            </Badge>
-          ))}
-        </div>
-      )}
+      <ItemBadgeList items={items} onRemove={onRemove} />
     </div>
   )
 }

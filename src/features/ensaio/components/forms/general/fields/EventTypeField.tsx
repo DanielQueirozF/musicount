@@ -15,7 +15,7 @@ import { Calendar as CalendarPicker } from "@/components/ui/calendar"
 import { memo, useMemo } from "react"
 
 {/* HOOKS */}
-import { useEventData } from "@/hooks/useEventData"
+import { useEventData } from "@/features/ensaio/hooks/use-event-data"
 
 {/* ICONS */}
 import { Calendar as CalendarIcon } from "lucide-react"

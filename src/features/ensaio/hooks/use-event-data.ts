@@ -4,7 +4,7 @@ import {
   eventTypeIdSchema,
   type SetGeneralInfo,
 } from "@/features/ensaio/schemas"
-import { useFormFields } from "./useFormFields"
+import { useFormFields } from "./use-form-fields"
 
 export function useEventData(
   setFormData: SetGeneralInfo,

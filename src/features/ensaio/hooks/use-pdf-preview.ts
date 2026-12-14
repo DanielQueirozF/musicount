@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react"
 import type { FormDataType } from "@/features/ensaio/schemas"
-import { useFormValidation } from "./useFormValidation"
+import { useFormValidation } from "./use-form-validation"
 
 export function usePDFPreview(formData: FormDataType) {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null)
