@@ -7,6 +7,8 @@ import type { FormDataType, InstrumentCategory } from "@/features/ensaio/schemas
 import { getInstrumentLabel, getMinisterioLabel, getTipoEventoLabel } from "@/lib/labels"
 import { chunkArray, formatDate, sanitizeForPDF } from "@/lib/validation"
 
+type RGB = [number, number, number]
+
 export async function generateEnsaioPdf(formData: FormDataType): Promise<Blob | null> {
   try {
     const validation = validatePDFDataAsArray(formData)
@@ -52,9 +54,9 @@ export async function generateEnsaioPdf(formData: FormDataType): Promise<Blob | 
 
     const createSectionHeader = (title: string, y: number, width: number, x: number = 10) => {
       doc.setFillColor(241, 245, 249)
-      doc.rect(x, y - 6, width, 10, "F")
+      doc.roundedRect(x, y - 6, width, 10, 3, 3, "F")
       doc.setFillColor(37, 99, 235)
-      doc.rect(x, y - 6, 4, 10, "F")
+      doc.roundedRect(x, y - 6, 4, 10, 2, 2, "F")
       doc.setFontSize(11)
       doc.setFont("Poppins", "normal")
       doc.setTextColor(30, 41, 59)
@@ -67,7 +69,7 @@ export async function generateEnsaioPdf(formData: FormDataType): Promise<Blob | 
       doc.setFontSize(8)
       if (isTotal) {
         doc.setFillColor(219, 234, 254)
-        doc.rect(x + 4, y - 5, width - 3, 8, "F")
+        doc.roundedRect(x + 4, y - 5, width - 3, 8, 2, 2, "F")
         doc.setFont("Poppins", "bold")
         doc.setTextColor(30, 64, 175)
       } else {

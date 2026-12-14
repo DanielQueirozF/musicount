@@ -17,7 +17,7 @@ export function InstallPWAButton() {
   if (!canInstall || dismissed) return null
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-40 bg-gradient-to-r from-primary/90 to-primary/80 backdrop-blur-sm text-primary-foreground px-4 py-3 flex items-center justify-between gap-4 shadow-lg border-b border-primary/20">
+    <div className="fixed top-0 left-0 right-0 z-40 bg-linear-to-r from-primary/90 to-primary/80 backdrop-blur-sm text-primary-foreground px-4 py-3 flex items-center justify-between gap-4 shadow-lg border-b border-primary/20">
       <div className="flex items-center gap-3 flex-1">
         <Download className="w-5 h-5 shrink-0" />
         <div>
